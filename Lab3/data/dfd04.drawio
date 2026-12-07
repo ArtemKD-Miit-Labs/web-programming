@@ -40,7 +40,7 @@
         <mxCell id="P4" parent="1" style="swimlane;rounded=1;arcSize=12;startSize=34;html=1;whiteSpace=wrap;collapsible=0;fontFamily=Times New Roman;fontSize=16;fontStyle=1;" value="4" vertex="1">
           <mxGeometry height="120" width="200" x="360" y="660" as="geometry" />
         </mxCell>
-        <mxCell id="P4t" parent="P4" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=17;" value="Управление&lt;br&gt;светофором&lt;br&gt;(tick, watch)" vertex="1">
+        <mxCell id="P4t" parent="P4" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=17;" value="Управление&lt;br&gt;светофором&lt;br&gt;(tick, applyMode)" vertex="1">
           <mxGeometry height="86" width="200" y="34" as="geometry" />
         </mxCell>
         <mxCell id="D3" parent="1" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;spacingLeft=40;fontFamily=Times New Roman;fontSize=16;" value="Реактивные данные (mode, phase,&lt;br&gt;remaining, greenTime, redTime)" vertex="1">

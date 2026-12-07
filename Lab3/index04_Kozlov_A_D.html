@@ -9,8 +9,8 @@
 
 <div id="app">
     <p>
-        <label><input type="radio" value="on" v-model="mode"> Включён</label>
-        <label><input type="radio" value="off" v-model="mode"> Выключен</label>
+        <label><input type="radio" value="on" v-model="mode" @change="applyMode"> Включён</label>
+        <label><input type="radio" value="off" v-model="mode" @change="applyMode"> Выключен</label>
     </p>
 
     <svg width="120" height="320">
@@ -35,7 +35,7 @@
 </div>
 
 <script>
-    const { createApp, ref, watch, onUnmounted } = Vue;
+    const { createApp, ref, onUnmounted } = Vue;
 
     createApp({
         setup() {
@@ -77,14 +77,16 @@
                 return mode.value === 'on' && phase.value === name;
             }
 
-            watch(mode, value => {
+            function applyMode() {
                 clearInterval(timer);
-                if (value === 'on') {
+                if (mode.value === 'on') {
                     phase.value = 'green';
                     remaining.value = phaseDuration('green');
                     timer = setInterval(tick, 1000);
                 }
-            }, { immediate: true });
+            }
+
+            applyMode();
 
             onUnmounted(() => clearInterval(timer));
 
@@ -97,7 +99,8 @@
                 showSettings,
                 greenTime,
                 redTime,
-                isLit
+                isLit,
+                applyMode
             };
         }
     }).mount('#app');
