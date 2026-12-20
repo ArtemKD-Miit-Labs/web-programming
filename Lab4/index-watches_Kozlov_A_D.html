@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Города России — Козлов А. Д.</title>
+</head>
+<body>
+<script src="vue.min.js"></script>
+
+<main id="app">
+    <h1>Города России</h1>
+    <label>Название города
+        <input type="search" v-model="query" autocomplete="off">
+    </label>
+    <p role="status">{{ status || 'найдено ' + results.length }}</p>
+    <ul>
+        <li v-for="city in results" :key="city">
+            <component v-for="(part, i) in parts(city)" :key="i"
+                       :is="i % 2 ? 'mark' : 'span'">{{ part }}</component>
+        </li>
+    </ul>
+</main>
+
+<script>
+    new Vue({
+        el: '#app',
+        data: {
+            cities: [
+                'Астрахань', 'Барнаул', 'Владимир', 'Волгоград',
+                'Вологда', 'Воронеж', 'Екатеринбург', 'Иваново',
+                'Иркутск', 'Казань', 'Калуга', 'Краснодар',
+                'Красноярск', 'Курск', 'Москва', 'Мурманск',
+                'Нижний Новгород', 'Новосибирск', 'Омск', 'Орёл',
+                'Пермь', 'Псков', 'Ростов-на-Дону', 'Рязань',
+                'Самара', 'Санкт-Петербург', 'Саратов', 'Сочи',
+                'Тверь', 'Тула', 'Уфа', 'Ярославль'
+            ],
+            query: '',
+            term: '',
+            status: '',
+            timer: null
+        },
+        computed: {
+            results() {
+                return this.cities.filter(city =>
+                    city.toLowerCase().includes(this.term)
+                );
+            }
+        },
+        watch: {
+            query(value) {
+                clearTimeout(this.timer);
+                const text = value.trim().toLowerCase();
+                if (!text) {
+                    this.term = '';
+                    this.status = '';
+                    return;
+                }
+                this.status = 'ввод…';
+                this.timer = setTimeout(() => {
+                    this.status = 'поиск…';
+                    this.term = text;
+                    this.timer = setTimeout(() => {
+                        this.status = '';
+                    }, 180);
+                }, 500);
+            }
+        },
+        methods: {
+            parts(city) {
+                if (!this.term) return [city];
+                const pieces = [];
+                const lower = city.toLowerCase();
+                let start = 0;
+                let pos = lower.indexOf(this.term);
+                while (pos !== -1) {
+                    const end = pos + this.term.length;
+                    pieces.push(city.slice(start, pos), city.slice(pos, end));
+                    start = end;
+                    pos = lower.indexOf(this.term, start);
+                }
+                pieces.push(city.slice(start));
+                return pieces;
+            }
+        },
+        beforeDestroy() {
+            clearTimeout(this.timer);
+        }
+    });
+</script>
+</body>
+</html>

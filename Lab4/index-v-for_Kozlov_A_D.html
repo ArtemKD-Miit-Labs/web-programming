@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Марки автомобилей — Козлов А. Д.</title>
+</head>
+<body>
+<script src="vue.min.js"></script>
+
+<main id="app">
+    <h1>Марки автомобилей</h1>
+    <ol>
+        <li v-for="(brand, index) in brands" :key="index">
+            {{ brand }}
+            <button @click="removeBrand(index)" :disabled="brands.length === 1">
+                Удалить
+            </button>
+        </li>
+    </ol>
+    <button @click="addBrand">Добавить марку</button>
+</main>
+
+<script>
+    new Vue({
+        el: '#app',
+        data: {
+            brands: ['Lada', 'Toyota', 'Kia', 'Renault', 'Skoda']
+        },
+        methods: {
+            addBrand() {
+                const name = prompt('Введите марку автомобиля');
+                if (name && name.trim()) {
+                    this.brands.push(name.trim());
+                }
+            },
+            removeBrand(index) {
+                if (this.brands.length > 1) {
+                    this.brands.splice(index, 1);
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
