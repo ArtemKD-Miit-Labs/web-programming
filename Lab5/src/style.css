@@ -1,0 +1,19 @@
+body { max-width: 1050px; margin: 20px auto; padding: 0 12px; font: 16px Arial }
+button, input, select, textarea { font: inherit; padding: 4px }
+button { margin: 4px 6px 4px 0 }
+nav [aria-current], dt { font-weight: bold }
+nav [aria-current] { text-decoration: underline }
+.columns, .filters, .line, .pair { display: flex; flex-wrap: wrap; gap: 12px }
+.line { justify-content: space-between; align-items: center }
+.filters { align-items: end; margin-bottom: 12px }
+.filters label, .pair label { flex: 1 1 150px }
+.columns section { flex: 1 1 390px; min-width: 0; overflow-wrap: anywhere }
+label { display: block; min-width: 0; margin-top: 8px }
+input:not([hidden]), select, textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+}
+dd { margin: 4px 0 16px }
+[role=alert] { color: darkred }
